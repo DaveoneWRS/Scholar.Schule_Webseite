@@ -40,6 +40,26 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSpy();
   }
 
+  // --- Scroll-Reveal für Karten (respektiert prefers-reduced-motion) ---
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.feature-card, .resource-card, #preise .grid > div');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach((el, i) => {
+      el.classList.add('reveal');
+      // leicht gestaffelt innerhalb einer Reihe
+      el.style.transitionDelay = `${(i % 4) * 60}ms`;
+      observer.observe(el);
+    });
+  }
+
   // --- Pflichtangabe "Interesse an": Custom-Validity zurücksetzen ---
   const produktBoxes = [...document.querySelectorAll('input[name="produkt"]')];
   produktBoxes.forEach(cb => cb.addEventListener('change', () => {

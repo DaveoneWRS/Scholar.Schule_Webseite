@@ -153,19 +153,32 @@
 <!-- ═══════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════ -->
-<section id="hero" class="hero-bg relative min-h-screen flex items-center bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 pt-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full">
+<section id="hero" class="hero-bg relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 pt-16">
+
+  <!-- Deko: weiche Farbflächen -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="hero-blob absolute -top-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-brand-600/25"></div>
+    <div class="hero-blob absolute top-1/3 -right-40 w-[36rem] h-[36rem] rounded-full bg-planora-600/20" style="animation-delay:-6s"></div>
+    <div class="hero-blob absolute -bottom-48 left-1/3 w-[30rem] h-[30rem] rounded-full bg-scholar-500/15" style="animation-delay:-12s"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full">
     <div class="max-w-3xl">
 
-      <div class="flex gap-3 mb-8">
-        <span class="badge bg-scholar-500/20 text-scholar-400">Scholar</span>
-        <span class="badge bg-planora-600/20 text-planora-400">Planora</span>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <a href="#scholar" class="badge badge-glow bg-scholar-500/15 text-scholar-300 ring-1 ring-scholar-500/40 hover:bg-scholar-500/25 transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-scholar-400"></span>Scholar
+        </a>
+        <a href="https://planora.mobile" target="_blank" rel="noopener"
+           class="badge badge-glow bg-planora-600/15 text-planora-300 ring-1 ring-planora-500/40 hover:bg-planora-600/25 transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-planora-400"></span>Planora · planora.mobile ↗
+        </a>
       </div>
 
       <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-900 text-white leading-tight mb-6">
         Schulverwaltung und<br>
         Teamarbeit —<br>
-        <span class="text-brand-500">neu gedacht.</span>
+        <span class="text-gradient">neu gedacht.</span>
       </h1>
 
       <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl leading-relaxed">
@@ -174,19 +187,36 @@
         DSGVO-konform und Made in Germany.
       </p>
 
-      <div class="flex flex-wrap gap-4">
-        <a href="#scholar"
-           class="px-6 py-3 rounded-xl font-semibold border-2 border-scholar-500 text-scholar-400 hover:bg-scholar-500/10 transition-colors">
-          Scholar entdecken
-        </a>
-        <a href="#planora"
-           class="px-6 py-3 rounded-xl font-semibold border-2 border-planora-400 text-planora-400 hover:bg-planora-600/10 transition-colors">
-          Planora entdecken
-        </a>
+      <div class="flex flex-wrap gap-4 mb-12">
         <a href="#kontakt"
-           class="px-6 py-3 rounded-xl font-semibold bg-brand-600 text-white hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/25">
+           class="btn-primary px-6 py-3 rounded-xl font-semibold bg-brand-600 text-white hover:bg-brand-500 transition-all shadow-lg shadow-brand-600/30">
           Live-Demo anfordern →
         </a>
+        <a href="#scholar"
+           class="px-6 py-3 rounded-xl font-semibold border border-white/20 text-white bg-white/5 backdrop-blur hover:bg-white/10 hover:border-white/40 transition-colors">
+          Scholar entdecken
+        </a>
+        <a href="https://planora.mobile" target="_blank" rel="noopener"
+           class="px-6 py-3 rounded-xl font-semibold border border-planora-400/50 text-planora-300 bg-planora-600/10 backdrop-blur hover:bg-planora-600/20 hover:border-planora-400 transition-colors">
+          Planora entdecken ↗
+        </a>
+      </div>
+
+      <!-- Trust-Chips -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-400">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-scholar-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/>
+          </svg>
+          DSGVO-konform
+        </span>
+        <span class="flex items-center gap-2">🇩🇪 Made in Germany</span>
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-brand-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+          </svg>
+          Deutsche Server
+        </span>
       </div>
 
     </div>
@@ -403,10 +433,17 @@
       <h2 class="font-display text-3xl sm:text-4xl font-800 text-slate-900 mb-4 planora-accent pl-4">
         Planora — Modernes Aufgaben- und Zeitmanagement
       </h2>
-      <p class="text-lg text-slate-600 leading-relaxed">
+      <p class="text-lg text-slate-600 leading-relaxed mb-5">
         Planora ist die moderne Arbeitsmanagement-Plattform für Schulteams.
         Aufgaben, Projekte, Zeiten und Ankündigungen — alles an einem Ort.
       </p>
+      <a href="https://planora.mobile" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 text-planora-600 font-semibold hover:text-planora-700 transition-colors">
+        Alles über Planora auf planora.mobile
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+      </a>
     </div>
 
     <!-- Feature Grid -->
@@ -513,36 +550,42 @@
         </div>
         <div class="flex-1">
           <h3 class="font-semibold text-slate-900 text-lg mb-1">Planora Live-Demo</h3>
-          <p class="text-slate-600 text-sm mb-4">Testen Sie Planora kostenlos und unverbindlich — keine Registrierung nötig.</p>
+          <p class="text-slate-600 text-sm mb-4">Testen Sie Planora kostenlos und unverbindlich — mit Beispieldaten gefüllt, wird täglich zurückgesetzt.</p>
           <div class="space-y-2 text-sm mb-5">
             <div class="flex items-center gap-3 flex-wrap">
               <span class="text-slate-500 w-16 flex-shrink-0">URL</span>
-              <span class="credential-box text-slate-800">wiki.scholar.schule</span>
+              <span class="credential-box text-slate-800">demo.planora.mobile</span>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
               <span class="text-slate-500 w-16 flex-shrink-0">E-Mail</span>
-              <span class="credential-box text-slate-800">demo@demo.demo</span>
-              <button onclick="copyToClipboard('demo@demo.demo', this)"
+              <span class="credential-box text-slate-800">demo@planora.de</span>
+              <button onclick="copyToClipboard('demo@planora.de', this)"
                       class="text-xs text-planora-600 hover:text-planora-700 font-medium border border-planora-300 rounded px-2 py-0.5 hover:bg-planora-100 transition-colors">
                 Kopieren
               </button>
             </div>
             <div class="flex items-center gap-3 flex-wrap">
               <span class="text-slate-500 w-16 flex-shrink-0">Passwort</span>
-              <span class="credential-box text-slate-800">demo123456</span>
-              <button onclick="copyToClipboard('demo123456', this)"
+              <span class="credential-box text-slate-800">demo1234</span>
+              <button onclick="copyToClipboard('demo1234', this)"
                       class="text-xs text-planora-600 hover:text-planora-700 font-medium border border-planora-300 rounded px-2 py-0.5 hover:bg-planora-100 transition-colors">
                 Kopieren
               </button>
             </div>
           </div>
-          <a href="https://wiki.scholar.schule/" target="_blank" rel="noopener"
-             class="inline-flex items-center gap-2 px-5 py-2.5 bg-planora-600 text-white rounded-xl font-semibold text-sm hover:bg-planora-500 transition-colors">
-            Planora Demo öffnen
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-            </svg>
-          </a>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://demo.planora.mobile" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 bg-planora-600 text-white rounded-xl font-semibold text-sm hover:bg-planora-500 transition-colors">
+              Planora Demo öffnen
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+            </a>
+            <a href="https://planora.mobile" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 border-2 border-planora-300 text-planora-600 rounded-xl font-semibold text-sm hover:bg-planora-100 transition-colors">
+              planora.mobile besuchen
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -739,12 +782,12 @@
       faqs: [
         { q: 'Sind Scholar und Planora DSGVO-konform?', a: 'Ja, vollständig. Alle Daten werden ausschließlich auf deutschen Servern gespeichert und verarbeitet. Unsere Systeme entsprechen den Anforderungen der Datenschutz-Grundverordnung (DSGVO). Auf Wunsch stellen wir Ihnen einen Auftragsverarbeitungsvertrag (AVV) zur Verfügung.' },
         { q: 'Wie lange dauert die Einrichtung?', a: 'Die Grundeinrichtung von Scholar oder Planora ist in der Regel innerhalb eines Schultages abgeschlossen. Wir begleiten Sie beim Onboarding und sorgen dafür, dass der Betrieb reibungslos startet.' },
-        { q: 'Gibt es eine kostenlose Testphase?', a: 'Ja! Sie können beide Produkte sofort und ohne Registrierung über unsere Live-Demos testen. Den Demo-Zugang (URL und Zugangsdaten) finden Sie auf wiki.scholar.schule.' },
+        { q: 'Gibt es eine kostenlose Testphase?', a: 'Ja! Sie können beide Produkte sofort und ohne Registrierung über unsere Live-Demos testen. Die Scholar-Demo finden Sie auf wiki.scholar.schule, die Planora-Demo direkt unter demo.planora.mobile. Alle Informationen zu Planora gibt es auf planora.mobile.' },
         { q: 'Kann ich Scholar und Planora einzeln buchen?', a: 'Ja, beide Produkte sind vollständig unabhängig voneinander nutzbar. Sie können Scholar allein, Planora allein oder beide Produkte im Kombiangebot buchen.' },
         { q: 'Welche Browser werden unterstützt?', a: 'Scholar und Planora laufen in allen aktuellen Browsern: Google Chrome, Mozilla Firefox, Safari und Microsoft Edge. Eine native App ist nicht erforderlich.' },
         { q: 'Bieten Sie Schulungen an?', a: 'Ja. Wir bieten Online-Schulungen sowie Vor-Ort-Schulungen an. Zusätzlich steht unsere ausführliche Dokumentation jederzeit unter wiki.scholar.schule zur Verfügung.' },
         { q: 'Wie werden Updates eingespielt?', a: 'Updates erfolgen automatisch im Hintergrund, ohne Unterbrechung des laufenden Schulbetriebs. Sie erhalten immer die neueste Version, ohne manuell aktiv werden zu müssen.' },
-        { q: 'Gibt es eine API für eigene Integrationen?', a: 'Planora verfügt über eine vollständige REST-API. Für Scholar-spezifische Integrationen sprechen Sie uns bitte direkt an — wir finden gemeinsam eine Lösung.' }
+        { q: 'Gibt es eine API für eigene Integrationen?', a: 'Planora verfügt über eine vollständige REST-API — Details dazu finden Sie auf planora.mobile. Für Scholar-spezifische Integrationen sprechen Sie uns bitte direkt an — wir finden gemeinsam eine Lösung.' }
       ]
     }" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden bg-white">
       <template x-for="(item, i) in faqs" :key="i">
@@ -972,7 +1015,7 @@
       <h2 class="font-display text-2xl sm:text-3xl font-800 text-white mb-2">Schnellzugang</h2>
       <p class="text-slate-400 text-sm">Direkte Links zu Ihren wichtigsten Ressourcen.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
       <a href="https://crm.scholar.schule" target="_blank" rel="noopener"
          class="resource-card group bg-brand-800 hover:bg-brand-700 rounded-2xl p-8 border border-brand-700 flex items-start gap-5 transition-colors">
@@ -1017,6 +1060,20 @@
         </div>
       </a>
 
+      <a href="https://planora.mobile" target="_blank" rel="noopener"
+         class="resource-card group bg-brand-800 hover:bg-brand-700 rounded-2xl p-8 border border-brand-700 flex items-start gap-5 transition-colors">
+        <div class="w-12 h-12 bg-planora-600/30 group-hover:bg-planora-600/50 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors">
+          <svg class="w-6 h-6 text-planora-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-white font-semibold mb-1">Planora Website</p>
+          <p class="text-slate-400 text-sm leading-relaxed">Alle Funktionen, Module und Preise von Planora im Detail.</p>
+          <p class="text-slate-300 text-xs mt-2 font-medium group-hover:text-white">planora.mobile →</p>
+        </div>
+      </a>
+
     </div>
   </div>
 </section>
@@ -1049,9 +1106,9 @@
         <p class="text-slate-300 font-semibold text-sm mb-4">Produkte</p>
         <ul class="space-y-2.5 text-sm text-slate-500">
           <li><a href="#scholar" class="hover:text-slate-300 transition-colors">Scholar</a></li>
-          <li><a href="#planora" class="hover:text-slate-300 transition-colors">Planora</a></li>
+          <li><a href="https://planora.mobile" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Planora — planora.mobile ↗</a></li>
           <li><a href="https://wiki.scholar.schule/" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Scholar Demo</a></li>
-          <li><a href="https://wiki.scholar.schule/" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Planora Demo</a></li>
+          <li><a href="https://demo.planora.mobile" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Planora Demo ↗</a></li>
           <li><a href="https://wiki.scholar.schule/" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Dokumentation</a></li>
         </ul>
       </div>
@@ -1081,7 +1138,7 @@
 
     <div class="border-t border-brand-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
       <p class="text-slate-600 text-xs">© <span id="current-year"></span> Dashtec.de · Alle Rechte vorbehalten</p>
-      <p class="text-slate-700 text-xs">scholar.schule — <span class="text-scholar-600">Scholar</span> &amp; <span class="text-planora-500">Planora</span></p>
+      <p class="text-slate-700 text-xs">scholar.schule — <span class="text-scholar-600">Scholar</span> &amp; <a href="https://planora.mobile" target="_blank" rel="noopener" class="text-planora-500 hover:text-planora-400 transition-colors">Planora</a></p>
     </div>
   </div>
 </footer>

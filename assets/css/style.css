@@ -32,6 +32,52 @@ header[class*="bg-white"] nav a.nav-active {
   background-size: 28px 28px;
 }
 
+/* Hero: weiche, langsam treibende Farbflächen */
+.hero-blob {
+  filter: blur(90px);
+  animation: blobDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes blobDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(40px, -30px, 0) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob { animation: none; }
+}
+
+/* Verlaufstext im Hero */
+.text-gradient {
+  background: linear-gradient(90deg, #60A5FA 0%, #A78BFA 55%, #86EFAC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primärer CTA: sanfter Glow + Lift */
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.45);
+}
+
+/* Scroll-Reveal (Klasse wird per JS gesetzt) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Sticky nav transition */
 header {
   transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -47,13 +93,15 @@ header {
   letter-spacing: 0.02em;
 }
 
-/* Product accent borders */
+/* Product accent borders (mit Verlauf) */
 .scholar-accent {
-  border-left: 4px solid #16A34A;
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, #22C55E, #15803D) 1;
 }
 
 .planora-accent {
-  border-left: 4px solid #7C3AED;
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, #A78BFA, #6D28D9) 1;
 }
 
 /* Badge / pill */
@@ -71,16 +119,24 @@ header {
 
 /* Feature card hover lift */
 .feature-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .feature-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.1);
 }
+/* Produktfarbe beim Hover: Scholar-Sektion grün, Planora-Sektion violett */
+#scholar .feature-card:hover { border-color: #86EFAC; }
+#planora .feature-card:hover { border-color: #C4B5FD; }
 
 /* Pricing card recommended ring */
 .pricing-recommended {
-  box-shadow: 0 0 0 2px #2563EB, 0 20px 40px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 2px #2563EB, 0 24px 48px rgba(37, 99, 235, 0.18);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.pricing-recommended:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px #2563EB, 0 32px 60px rgba(37, 99, 235, 0.25);
 }
 
 /* FAQ accordion chevron rotation */
